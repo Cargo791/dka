@@ -2114,16 +2114,7 @@ app.post("/api/admin/results/save", verifyAdminAccess, async (req, res) => {
 
         if (existingError) throw existingError;
 
-        const publishedResult = existingResults.find(
-            result => result.status === "published"
-        );
-
-        if (publishedResult) {
-            return res.status(409).json({
-                message: "Some results have already been published. Published results cannot be edited."
-            });
-        }
-
+       
         // Insert new scores or update existing pending scores
         const { data: savedResults, error: saveError } = await supabase
             .from("results")
